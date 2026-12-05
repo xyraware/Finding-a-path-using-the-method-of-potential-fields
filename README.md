@@ -13,7 +13,7 @@ Python simulations of local robot navigation using artificial potential fields. 
 
 ## Setup
 
-Use Python 3 and a virtual environment:
+Use Python 3 and a virtual environment. Run these commands from the repository root. A graphical desktop is needed for interactive examples. Dependency versions are not pinned or runtime-validated yet:
 
 ```bash
 python -m venv .venv
@@ -31,6 +31,18 @@ python dynamic_obstacles.py
 ```
 
 The scripts define the start, goal, obstacles, and force parameters in their main blocks. Adjust these values to explore how attraction, repulsion, influence radius, and step size affect the trajectory.
+
+## Model parameters
+
+- `k_att`: attraction gain towards the goal.
+- `k_rep`: obstacle repulsion gain.
+- `influence_radius`: distance beyond which an obstacle contributes no repulsion.
+- `step_size`: displacement per iteration after normalizing the combined force.
+- `max_steps`: iteration limit.
+- `k_rep_scale`: exponent used to increase repulsion near obstacles in the variable and dynamic examples.
+- `obstacle_speed`: displacement per iteration towards the robot in the dynamic example (not a calibrated physical velocity).
+
+The dynamic example deliberately moves obstacles towards the robot, rather than following independent trajectories. The animation shows the path in green, the start in blue, the goal as a red star and obstacles as black squares.
 
 ## Limitations
 
