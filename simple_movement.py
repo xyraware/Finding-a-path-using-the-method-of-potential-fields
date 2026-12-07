@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 class PotentialFieldRobot:
@@ -36,28 +35,37 @@ class PotentialFieldRobot:
 
         return total_rep_force
 
+    def step(self):
+        """Advance one iteration without plotting; return moved, goal or stuck."""
+        if np.linalg.norm(self.current_pos - self.goal) < self.step_size:
+            self.current_pos = self.goal.copy()
+            if not np.array_equal(self.path[-1], self.current_pos):
+                self.path.append(self.current_pos.copy())
+            return "goal"
+
+        f_total = self.compute_attractive_force() + self.compute_repulsive_force()
+        force_mag = np.linalg.norm(f_total)
+        if force_mag > 0:
+            direction = f_total / force_mag
+            self.current_pos += self.step_size * direction
+            self.path.append(self.current_pos.copy())
+            return "moved"
+        return "stuck"
+
     def find_path_and_animate(self):
+        import matplotlib.pyplot as plt
+
         print("Starting pathfinding with dynamic visualization...")
 
         plt.ion()
         fig, ax = plt.subplots(figsize=(10, 10))
 
         for i in range(self.max_steps):
-            if np.linalg.norm(self.current_pos - self.goal) < self.step_size:
+            status = self.step()
+            if status == "goal":
                 print(f"Goal reached in {i} steps!")
-                self.path.append(self.goal.copy())
                 break
-
-            f_att = self.compute_attractive_force()
-            f_rep = self.compute_repulsive_force()
-            f_total = f_att + f_rep
-
-            force_mag = np.linalg.norm(f_total)
-            if force_mag > 0:
-                direction = f_total / force_mag
-                self.current_pos += self.step_size * direction
-                self.path.append(self.current_pos.copy())
-            else:
+            if status == "stuck":
                 print("Stuck in a local minimum.")
                 break
 
@@ -85,7 +93,7 @@ class PotentialFieldRobot:
 
             plt.pause(0.01)
 
-        if i == self.max_steps - 1:
+        else:
             print(f"Pathfinding stopped after reaching max steps ({self.max_steps}).")
 
         print("Animation finished. Close the plot window to exit.")

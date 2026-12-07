@@ -17,7 +17,6 @@ class PotentialFieldRobot:
         self.step_size = step_size
         self.max_steps = max_steps
         self.k_rep_scale = k_rep_scale
-        self.k_rep_scale = k_rep_scale
 
         self.current_pos = self.start.copy()
         self.path = [self.start.copy()]
@@ -88,10 +87,10 @@ class PotentialFieldRobot:
 
             plt.pause(0.01)
 
-        if i == self.max_steps - 1:
+        else:
             print(f"Pathfinding stopped after reaching max steps ({self.max_steps}).")
 
-        print("Animatio n finished. Close the plot window to exit.")
+        print("Animation finished. Close the plot window to exit.")
         plt.ioff()
         plt.show()
 

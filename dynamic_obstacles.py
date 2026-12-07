@@ -48,7 +48,6 @@ class PotentialFieldRobot:
                 self.obstacles[i] += self.obstacle_speed * direction
 
     def find_path_and_animate(self):
-        global i
         print("Starting pathfinding with dynamic visualization...")
 
         plt.ion()
@@ -100,7 +99,7 @@ class PotentialFieldRobot:
 
             plt.pause(0.01)
 
-        if i == self.max_steps - 1:
+        else:
             print(f"Pathfinding stopped after reaching max steps ({self.max_steps}).")
 
         print("Animation finished. Close the plot window to exit.")
