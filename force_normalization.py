@@ -96,7 +96,7 @@ class PotentialFieldRobot:
 
             plt.pause(0.01)
 
-        if i == self.max_steps - 1:
+        else:
             print(f"Pathfinding stopped after reaching max steps ({self.max_steps}).")
 
         print("Animation finished. Close the plot window to exit.")

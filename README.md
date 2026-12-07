@@ -13,7 +13,7 @@ Python simulations of local robot navigation using artificial potential fields. 
 
 ## Setup
 
-Use Python 3 and a virtual environment. Run these commands from the repository root. A graphical desktop is needed for interactive examples. Dependency versions are not pinned or runtime-validated yet:
+CI uses Python 3.11 on Linux. Run these commands from the repository root. Interactive examples require a graphical desktop.
 
 ```bash
 python -m venv .venv
@@ -47,3 +47,9 @@ The dynamic example deliberately moves obstacles towards the robot, rather than 
 ## Limitations
 
 The model represents a point robot in a 2D environment. Potential fields can get stuck in local minima or oscillate; this implementation does not guarantee a collision-free or globally optimal path. In the dynamic example, obstacle motion is a simplified rule, not a measured physical process.
+
+## Verification
+
+Run `python -m unittest discover -v` from the repository root. The GitHub Actions workflow also generates a demonstration under `outputs/` and attaches it to the run.
+
+Run `python demo.py` for three baseline scenarios. Each panel reports the termination condition from the simulation.
