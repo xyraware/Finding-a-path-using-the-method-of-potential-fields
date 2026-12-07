@@ -38,7 +38,9 @@ class PotentialFieldRobot:
     def step(self):
         """Advance one iteration without plotting; return moved, goal or stuck."""
         if np.linalg.norm(self.current_pos - self.goal) < self.step_size:
-            self.path.append(self.goal.copy())
+            self.current_pos = self.goal.copy()
+            if not np.array_equal(self.path[-1], self.current_pos):
+                self.path.append(self.current_pos.copy())
             return "goal"
 
         f_total = self.compute_attractive_force() + self.compute_repulsive_force()
@@ -91,7 +93,7 @@ class PotentialFieldRobot:
 
             plt.pause(0.01)
 
-        if i == self.max_steps - 1:
+        else:
             print(f"Pathfinding stopped after reaching max steps ({self.max_steps}).")
 
         print("Animation finished. Close the plot window to exit.")
