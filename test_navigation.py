@@ -34,3 +34,14 @@ class NavigationTests(unittest.TestCase):
                            k_rep=2, influence_radius=2)
         self.assertEqual(robot.step(), "stuck")
         np.testing.assert_allclose(robot.current_pos, [0, 0])
+
+    def test_goal_state_matches_path(self):
+        robot = self.robot(goal=(0.05, 0))
+        self.assertEqual(robot.step(), "goal")
+        np.testing.assert_array_equal(robot.current_pos, robot.path[-1])
+        robot.step()
+        self.assertEqual(len(robot.path), 2)
+
+    def test_outside_influence(self):
+        robot = self.robot(obstacles=[(3, 0)])
+        np.testing.assert_array_equal(robot.compute_repulsive_force(), [0, 0])
